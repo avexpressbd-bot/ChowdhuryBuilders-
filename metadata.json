@@ -1,0 +1,6 @@
+{
+  "name": "চৌধুরী বিল্ডার্স | Chowdhury Builders",
+  "description": "বিশ্বস্ত নির্মাণ ও আধুনিক আবাসন — বাংলাদেশের অন্যতম নির্ভরযোগ্য প্রপার্টি ডেভেলপমেন্ট ও কনস্ট্রাকশন প্রতিষ্ঠান।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
