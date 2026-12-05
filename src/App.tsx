@@ -4,7 +4,7 @@
  */
 
 import { useEffect, useState } from 'react';
-import { DEFAULT_SITE_CONTENT } from './data/mockData';
+import { DEFAULT_SITE_CONTENT } from './seed/defaultSiteContent';
 import { Project, ProjectFilterState, ProjectStatus, SiteContent } from './types';
 import { TopNewsBar } from './components/TopNewsBar';
 import { Navbar } from './components/Navbar';
