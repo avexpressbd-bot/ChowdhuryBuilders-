@@ -49,19 +49,22 @@
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: cb-news-marquee 42s linear infinite;
+  animation: cb-news-marquee 48s linear infinite;
 }
 
-.cb-news-marquee-container:hover .cb-news-marquee,
-.cb-news-marquee-container:focus-within .cb-news-marquee {
-  animation-play-state: paused;
+@media (hover: hover) {
+  .cb-news-marquee-container:hover .cb-news-marquee {
+    animation-play-state: paused;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
+  *:not(.cb-news-marquee),
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

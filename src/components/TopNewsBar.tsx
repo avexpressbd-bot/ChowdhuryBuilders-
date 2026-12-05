@@ -67,7 +67,7 @@ export const TopNewsBar: React.FC<TopNewsBarProps> = ({ enabled, newsItems }) =>
 
           {/* Continuous Smooth Scrolling Marquee */}
           <div
-            className="cb-news-marquee-container flex-1 overflow-hidden py-2.5 sm:py-3"
+            className="cb-news-marquee-container flex-1 min-w-0 overflow-hidden py-2.5 sm:py-3"
             aria-label="চলমান জরুরি নিউজ"
           >
             <div className="cb-news-marquee">
