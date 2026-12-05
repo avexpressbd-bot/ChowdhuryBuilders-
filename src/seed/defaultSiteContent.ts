@@ -1,6 +1,6 @@
 import { SiteContent } from '../types';
 
-export const BRAND_LOGO_PATH = '/assets/aistudio/IMG-20261130-WA0087_80747256.jpg';
+export const BRAND_LOGO_PATH = '/favicon-192.png';
 export const HERO_FLAGSHIP_IMAGE =
   '/assets/aistudio/Blue_and_Orange_Modern_Luxury_Real_Estate_Instagram_Post_20261204_083323_0000_0b82a96c.jpg';
 

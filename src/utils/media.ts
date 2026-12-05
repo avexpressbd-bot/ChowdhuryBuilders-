@@ -4,7 +4,11 @@ export function getSafeMediaUrl(url?: string): string | null {
   if (!url) return null;
   const trimmed = url.trim();
   if (!trimmed) return null;
-  if (trimmed.startsWith('/api/uploads/') || trimmed.startsWith('/assets/')) {
+  if (
+    trimmed.startsWith('/api/uploads/') ||
+    trimmed.startsWith('/assets/') ||
+    trimmed === '/favicon-192.png'
+  ) {
     return trimmed;
   }
   if (/^https?:\/\//i.test(trimmed)) {

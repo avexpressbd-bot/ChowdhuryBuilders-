@@ -22,8 +22,11 @@ const NAV_LINKS = [
 
 export const Navbar: React.FC<NavbarProps> = ({ brand, onBookSiteVisit, onOpenAdmin }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const rawLogoSrc = getSafeMediaUrl(brand.logoUrl);
   const logoSrc =
-    getSafeMediaUrl(brand.logoUrl) || '/assets/aistudio/IMG-20261130-WA0087_80747256.jpg';
+    !rawLogoSrc || rawLogoSrc === '/assets/aistudio/IMG-20261130-WA0087_80747256.jpg'
+      ? '/favicon-192.png'
+      : rawLogoSrc;
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#D3E4FA]">
@@ -33,12 +36,12 @@ export const Navbar: React.FC<NavbarProps> = ({ brand, onBookSiteVisit, onOpenAd
           href="#home"
           className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B235E] rounded-md"
         >
-          <div className="w-10 h-10 lg:w-11 lg:h-11 rounded-md overflow-hidden border border-[#D3E4FA] bg-[#FFF4EC] shrink-0">
+          <div className="w-10 h-10 lg:w-11 lg:h-11 rounded-md overflow-hidden border border-[#D3E4FA] bg-[#FBF9F2] shrink-0">
             <img
               src={logoSrc}
               alt={`${brand.nameBn} লোগো`}
               referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-center scale-110"
+              className="w-full h-full object-contain"
             />
           </div>
           <span className="text-lg lg:text-xl font-bold tracking-tight text-[#0B235E] whitespace-nowrap shrink-0">

@@ -19,8 +19,11 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenAdmin,
 }) => {
   const [legalModalOpen, setLegalModalOpen] = useState(false);
+  const rawLogoSrc = getSafeMediaUrl(brand.logoUrl);
   const logoSrc =
-    getSafeMediaUrl(brand.logoUrl) || '/assets/aistudio/IMG-20261130-WA0087_80747256.jpg';
+    !rawLogoSrc || rawLogoSrc === '/assets/aistudio/IMG-20261130-WA0087_80747256.jpg'
+      ? '/favicon-192.png'
+      : rawLogoSrc;
 
   return (
     <footer className="bg-gradient-to-b from-[#0B235E] via-[#0A2054] to-[#081C4A] text-slate-200 pt-14 pb-8 border-t border-[#1D4ED8]/30">
@@ -28,12 +31,12 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-md overflow-hidden border border-white/20 bg-[#FFF4EC] shrink-0">
+              <div className="w-11 h-11 rounded-md overflow-hidden border border-white/20 bg-[#FBF9F2] shrink-0">
                 <img
                   src={logoSrc}
                   alt={`${brand.nameBn} লোগো`}
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-center scale-110"
+                  className="w-full h-full object-contain"
                 />
               </div>
               <div>
