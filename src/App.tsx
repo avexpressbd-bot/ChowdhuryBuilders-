@@ -21,6 +21,7 @@ import { ContactSection } from './components/ContactSection';
 import { SiteVisitModal } from './components/SiteVisitModal';
 import { Footer } from './components/Footer';
 import { AdminPanel } from './components/AdminPanel';
+import { OfflineIndicator } from './components/OfflineIndicator';
 
 export default function App() {
   const [siteContent, setSiteContent] = useState<SiteContent>(DEFAULT_SITE_CONTENT);
@@ -216,6 +217,8 @@ export default function App() {
         onResetContent={handleResetContent}
         onClose={() => setAdminOpen(false)}
       />
+
+      <OfflineIndicator />
     </div>
   );
 }

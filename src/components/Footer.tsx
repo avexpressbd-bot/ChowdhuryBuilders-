@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Facebook, Linkedin, Youtube, X, Shield } from 'lucide-react';
 import { ProjectStatus, SiteContent } from '../types';
 import { getSafeMediaUrl } from '../utils/media';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface FooterProps {
   brand: SiteContent['brand'];
@@ -69,6 +70,7 @@ export const Footer: React.FC<FooterProps> = ({
               >
                 <Youtube className="w-4 h-4" />
               </a>
+              <PWAInstallButton variant="footer" />
             </div>
           </div>
 

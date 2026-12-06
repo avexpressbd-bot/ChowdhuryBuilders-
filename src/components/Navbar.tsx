@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Menu, X, CalendarCheck, Shield } from 'lucide-react';
 import { SiteContent } from '../types';
 import { getSafeMediaUrl } from '../utils/media';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface NavbarProps {
   brand: SiteContent['brand'];
@@ -71,7 +72,9 @@ export const Navbar: React.FC<NavbarProps> = ({ brand, onBookSiteVisit, onOpenAd
         </nav>
 
         {/* Zone 3: Primary CTA */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <PWAInstallButton variant="navbar" />
+
           <button
             type="button"
             onClick={onBookSiteVisit}
@@ -122,7 +125,8 @@ export const Navbar: React.FC<NavbarProps> = ({ brand, onBookSiteVisit, onOpenAd
               <Shield className="w-4 h-4 text-[#C24E14]" aria-hidden="true" />
               <span>লগইন</span>
             </button>
-            <div className="pt-3 mt-2 border-t border-slate-100">
+            <div className="pt-3 mt-2 border-t border-slate-100 space-y-2">
+              <PWAInstallButton variant="drawer" onAfterClick={() => setMobileMenuOpen(false)} />
               <button
                 type="button"
                 onClick={() => {
