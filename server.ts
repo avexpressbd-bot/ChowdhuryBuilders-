@@ -1,4 +1,5 @@
 import express from 'express';
+import http from 'http';
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
@@ -457,11 +458,63 @@ async function startServer() {
     next(err);
   });
 
+  const httpServer = http.createServer(app);
   const isProd = process.env.NODE_ENV === 'production';
+  if (Boolean(process.env.K_SERVICE) && !process.env.DISABLE_HMR) {
+    process.env.DISABLE_HMR = 'true';
+  }
+  const disableHmr = process.env.DISABLE_HMR === 'true';
   if (!isProd) {
+    if (disableHmr) {
+      app.get('/@vite/client', (_req, res) => {
+        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+        res.send(`
+const sheetsMap = new Map();
+export function updateStyle(id, content) {
+  let style = sheetsMap.get(id);
+  if (!style) {
+    style = document.createElement('style');
+    style.setAttribute('type', 'text/css');
+    style.setAttribute('data-vite-dev-id', id);
+    style.textContent = content;
+    document.head.appendChild(style);
+  } else {
+    style.textContent = content;
+  }
+  sheetsMap.set(id, style);
+}
+export function removeStyle(id) {
+  const style = sheetsMap.get(id);
+  if (style) {
+    style.remove();
+    sheetsMap.delete(id);
+  }
+}
+export function injectQuery(url) { return url; }
+export function createHotContext() {
+  return {
+    data: {},
+    accept() {},
+    acceptExports() {},
+    dispose() {},
+    prune() {},
+    decline() {},
+    invalidate() {},
+    on() {},
+    off() {},
+    send() {},
+  };
+}
+export class ErrorOverlay extends HTMLElement {}
+`);
+      });
+    }
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: disableHmr ? false : { server: httpServer },
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -474,7 +527,7 @@ async function startServer() {
   }
 
   const port = Number(process.env.PORT) || 3000;
-  app.listen(port, '0.0.0.0', () => {
+  httpServer.listen(port, '0.0.0.0', () => {
     console.log(`Chowdhury Builders server running on port ${port}`);
   });
 }

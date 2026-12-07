@@ -27,9 +27,9 @@ export const Footer: React.FC<FooterProps> = ({
       : rawLogoSrc;
 
   return (
-    <footer className="bg-gradient-to-b from-[#0B235E] via-[#0A2054] to-[#081C4A] text-slate-200 pt-14 pb-8 border-t border-[#1D4ED8]/30">
+    <footer className="bg-gradient-to-b from-[#0B235E] via-[#0A2054] to-[#081C4A] text-slate-200 pt-12 sm:pt-14 pb-24 md:pb-8 border-t border-[#1D4ED8]/30">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 pb-10 sm:pb-12 border-b border-white/10">
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-md overflow-hidden border border-white/20 bg-[#FBF9F2] shrink-0">
@@ -42,13 +42,13 @@ export const Footer: React.FC<FooterProps> = ({
               </div>
               <div>
                 <p className="text-lg font-bold text-white">{brand.nameBn}</p>
-                <p className="text-xs text-[#F6A45D]">{brand.taglineBn}</p>
+                <p className="text-sm sm:text-xs text-[#F6A45D]">{brand.taglineBn}</p>
               </div>
             </div>
-            <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
+            <p className="text-base sm:text-sm text-slate-300 sm:text-slate-400 leading-relaxed max-w-sm">
               {footer.summary}
             </p>
-            <div className="flex items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#contact"
                 aria-label="ফেসবুক পেজ"
@@ -75,8 +75,8 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-sm font-bold text-white mb-4">দ্রুত লিংক</h3>
-            <ul className="space-y-2.5 text-sm">
+            <h3 className="text-base sm:text-sm font-bold text-white mb-4">দ্রুত লিংক</h3>
+            <ul className="space-y-3 sm:space-y-2.5 text-base sm:text-sm">
               <li><a href="#home" className="hover:text-[#F6A45D] transition-colors">হোম</a></li>
               <li><a href="#about" className="hover:text-[#F6A45D] transition-colors">আমাদের সম্পর্কে</a></li>
               <li><a href="#flats-for-sale" className="hover:text-[#F6A45D] transition-colors">ফ্ল্যাট ফর সেল</a></li>
@@ -88,8 +88,8 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="text-sm font-bold text-white mb-4">প্রজেক্ট ক্যাটাগরি</h3>
-            <ul className="space-y-2.5 text-sm">
+            <h3 className="text-base sm:text-sm font-bold text-white mb-4">প্রজেক্ট ক্যাটাগরি</h3>
+            <ul className="space-y-3 sm:space-y-2.5 text-base sm:text-sm">
               <li>
                 <button
                   type="button"
@@ -126,33 +126,33 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-sm font-bold text-white mb-4">মতলব ও চাঁদপুর অফিস</h3>
-            <div className="space-y-2 text-sm text-slate-400">
-              <p className="text-slate-300 font-medium">{contact.headOfficeTitle}:</p>
-              <p className="text-xs leading-relaxed">{contact.headOfficeAddress}</p>
-              <p className="text-slate-300 font-medium pt-1">{contact.branchOfficeTitle}:</p>
-              <p className="text-xs leading-relaxed">{contact.branchOfficeAddress}</p>
-              <p className="font-mono-tabular text-slate-200 pt-1">{contact.hotline}</p>
-              <p className="text-xs">{contact.email}</p>
+            <h3 className="text-base sm:text-sm font-bold text-white mb-4">মতলব ও চাঁদপুর অফিস</h3>
+            <div className="space-y-2 text-base sm:text-sm text-slate-300 sm:text-slate-400">
+              <p className="text-white sm:text-slate-300 font-medium">{contact.headOfficeTitle}:</p>
+              <p className="text-sm sm:text-xs leading-relaxed">{contact.headOfficeAddress}</p>
+              <p className="text-white sm:text-slate-300 font-medium pt-1">{contact.branchOfficeTitle}:</p>
+              <p className="text-sm sm:text-xs leading-relaxed">{contact.branchOfficeAddress}</p>
+              <p className="font-mono-tabular text-slate-100 pt-1">{contact.hotline}</p>
+              <p className="text-sm sm:text-xs">{contact.email}</p>
             </div>
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm sm:text-xs text-slate-300 sm:text-slate-400 text-center sm:text-left">
           <p>{footer.copyright}</p>
           <div className="flex items-center gap-5">
             <button
               type="button"
               onClick={onOpenAdmin}
-              className="inline-flex items-center gap-1.5 text-[#F6A45D] hover:text-white cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-[#F6A45D] hover:text-white cursor-pointer py-1"
             >
-              <Shield className="w-3.5 h-3.5" aria-hidden="true" />
+              <Shield className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
               <span>লগইন</span>
             </button>
             <button
               type="button"
               onClick={() => setLegalModalOpen(true)}
-              className="hover:text-white underline cursor-pointer"
+              className="hover:text-white underline cursor-pointer py-1"
             >
               গোপনীয়তা নীতি ও আইনি বিজ্ঞপ্তি
             </button>

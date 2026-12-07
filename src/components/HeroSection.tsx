@@ -195,26 +195,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   return (
     <section id="home" className="relative bg-gradient-to-b from-[#E8F3FF] via-[#F4F9FF] to-white border-b border-[#D3E4FA]">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 lg:pt-14 lg:pb-16">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-10 sm:pt-10 sm:pb-12 lg:pt-14 lg:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Editorial Column */}
-          <div className="lg:col-span-6 flex flex-col justify-center py-2">
-            <p className="text-sm font-semibold text-[#C24E14] tracking-normal mb-3">
+          <div className="lg:col-span-6 flex flex-col justify-center py-1 sm:py-2">
+            <p className="text-sm sm:text-base font-semibold text-[#C24E14] tracking-normal mb-2.5 sm:mb-3">
               {hero.eyebrow}
             </p>
 
-            <h1 className="text-[clamp(2.1rem,3.6vw,3.35rem)] font-bold text-[#0B235E] leading-[1.2] tracking-tight mb-5 max-w-2xl">
+            <h1 className="text-[clamp(1.95rem,5.2vw,3.35rem)] font-bold text-[#0B235E] leading-[1.22] tracking-tight mb-4 sm:mb-5 max-w-2xl">
               {hero.headline}
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-xl">
+            <p className="text-[16.5px] sm:text-lg text-slate-600 leading-relaxed mb-6 sm:mb-8 max-w-xl">
               {hero.subtext}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#0B235E] hover:bg-[#044494] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B235E]"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-semibold text-white bg-[#0B235E] hover:bg-[#044494] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B235E]"
               >
                 <span>{hero.primaryCtaText}</span>
                 <ArrowRight className="w-4 h-4 text-[#F6A45D]" aria-hidden="true" />
@@ -223,13 +223,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <button
                 type="button"
                 onClick={onBookSiteVisit}
-                className="inline-flex items-center gap-2 px-5 py-3.5 text-sm sm:text-base font-semibold text-[#0B235E] bg-slate-100 hover:bg-slate-200/80 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B235E]"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 text-base font-semibold text-[#0B235E] bg-slate-100 hover:bg-slate-200/80 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B235E]"
               >
                 <span>{hero.secondaryCtaText}</span>
               </button>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[#D3E4FA] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-600">
+            <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-[#D3E4FA] flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-700 font-medium">
               {hero.trustMarkers.map((marker, idx) => (
                 <React.Fragment key={marker}>
                   {idx > 0 && (
@@ -276,7 +276,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <p className="font-editorial-serif text-xl sm:text-2xl lg:text-[1.7rem] font-bold tracking-[0.07em] text-white uppercase drop-shadow-xs">
                     {brand.nameEn || 'CHOWDHURY BUILDERS'}
                   </p>
-                  <p className="text-xs sm:text-sm font-medium text-white/95 mt-0.5 drop-shadow-xs">
+                  <p className="text-sm font-medium text-white/95 mt-0.5 drop-shadow-xs">
                     {brand.nameBn} · {brand.taglineBn}
                   </p>
                 </div>
@@ -328,22 +328,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             {/* Bottom Royal Navy Banner Footer Bar */}
-            <div className="bg-gradient-to-r from-[#0B235E] via-[#133A8E] to-[#0B235E] px-5 py-3.5 text-white flex flex-wrap items-center justify-between gap-3 border-t border-white/15">
+            <div className="bg-gradient-to-r from-[#0B235E] via-[#133A8E] to-[#0B235E] px-4 sm:px-5 py-3.5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 border-t border-white/15">
               <div>
-                <p className="text-xs sm:text-sm font-bold tracking-wide text-white">
+                <p className="text-sm font-bold tracking-wide text-white">
                   ২ বেড | ৩ বেড | ৪ বেড ও ডুপ্লেক্স
                 </p>
-                <p className="text-[11px] sm:text-xs text-[#F6A45D] font-medium mt-0.5">
+                <p className="text-xs sm:text-sm text-[#F6A45D] font-medium mt-0.5">
                   {hero.flagshipTitle} · {hero.flagshipSize}
                 </p>
               </div>
 
-              <div className="text-right space-y-1 text-xs">
-                <p className="inline-flex items-center gap-1.5 font-mono-tabular font-semibold text-white">
-                  <Phone className="w-3.5 h-3.5 text-[#F6A45D]" aria-hidden="true" />
+              <div className="sm:text-right space-y-1 text-sm">
+                <a
+                  href={`tel:${contact.hotline.replace(/[\s-]/g, '')}`}
+                  className="inline-flex items-center gap-1.5 font-mono-tabular font-semibold text-white hover:text-[#F6A45D]"
+                >
+                  <Phone className="w-4 h-4 text-[#F6A45D]" aria-hidden="true" />
                   <span>{contact.hotline}</span>
-                </p>
-                <p className="flex items-center justify-end gap-1.5 text-[11px] text-slate-200">
+                </a>
+                <p className="flex sm:justify-end items-center gap-1.5 text-xs sm:text-sm text-slate-200">
                   <Globe className="w-3.5 h-3.5 text-[#F6A45D]" aria-hidden="true" />
                   <span>{brand.nameBn} · মতলব ও চাঁদপুর</span>
                 </p>
@@ -356,13 +359,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Full-Width Quick Project Search / Filter Bar */}
         <form
           onSubmit={handleSubmit}
-          className="mt-10 bg-[#EFF6FF] border border-[#D3E4FA] rounded-xl p-4 sm:p-5"
+          className="mt-8 sm:mt-10 bg-[#EFF6FF] border border-[#D3E4FA] rounded-xl p-4 sm:p-5"
           aria-label="প্রজেক্ট দ্রুত খুঁজুন"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
             <div>
-              <label htmlFor="hero-status" className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1.5">
-                <Layers className="w-3.5 h-3.5 text-[#C24E14]" aria-hidden="true" />
+              <label htmlFor="hero-status" className="flex items-center gap-1.5 text-sm font-semibold text-slate-700 mb-1.5">
+                <Layers className="w-4 h-4 text-[#C24E14]" aria-hidden="true" />
                 <span>প্রজেক্টের অবস্থা (Status)</span>
               </label>
               <select
@@ -371,7 +374,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onChange={(e) =>
                   onChangeFilters({ ...filters, status: e.target.value as 'All' | ProjectStatus })
                 }
-                className="w-full h-11 px-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B235E]"
+                className="w-full h-12 px-3 bg-white border border-slate-300 rounded-lg text-base text-slate-900 focus:outline-none focus:border-[#0B235E]"
               >
                 <option value="All">সবগুলো (All Status)</option>
                 <option value="Ongoing">চলমান (Ongoing)</option>
@@ -381,8 +384,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             <div>
-              <label htmlFor="hero-type" className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1.5">
-                <Building2 className="w-3.5 h-3.5 text-[#C24E14]" aria-hidden="true" />
+              <label htmlFor="hero-type" className="flex items-center gap-1.5 text-sm font-semibold text-slate-700 mb-1.5">
+                <Building2 className="w-4 h-4 text-[#C24E14]" aria-hidden="true" />
                 <span>প্রজেক্টের ধরন (Type)</span>
               </label>
               <select
@@ -391,7 +394,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onChange={(e) =>
                   onChangeFilters({ ...filters, type: e.target.value as 'All' | ProjectType })
                 }
-                className="w-full h-11 px-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B235E]"
+                className="w-full h-12 px-3 bg-white border border-slate-300 rounded-lg text-base text-slate-900 focus:outline-none focus:border-[#0B235E]"
               >
                 <option value="All">সব ধরন (All Types)</option>
                 <option value="Residential Apartment">আবাসিক অ্যাপার্টমেন্ট</option>
@@ -401,15 +404,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             <div>
-              <label htmlFor="hero-area" className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#C24E14]" aria-hidden="true" />
+              <label htmlFor="hero-area" className="flex items-center gap-1.5 text-sm font-semibold text-slate-700 mb-1.5">
+                <MapPin className="w-4 h-4 text-[#C24E14]" aria-hidden="true" />
                 <span>অবস্থান / এলাকা (Location)</span>
               </label>
               <select
                 id="hero-area"
                 value={filters.area}
                 onChange={(e) => onChangeFilters({ ...filters, area: e.target.value })}
-                className="w-full h-11 px-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B235E]"
+                className="w-full h-12 px-3 bg-white border border-slate-300 rounded-lg text-base text-slate-900 focus:outline-none focus:border-[#0B235E]"
               >
                 <option value="All">সব এলাকা (চাঁদপুর ও মতলব)</option>
                 {areas.map((area) => (
@@ -423,7 +426,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div>
               <button
                 type="submit"
-                className="w-full h-11 inline-flex items-center justify-center gap-2 px-5 text-sm font-semibold text-white bg-[#0B235E] hover:bg-[#044494] rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B235E]"
+                className="w-full h-12 inline-flex items-center justify-center gap-2 px-5 text-base font-semibold text-white bg-[#0B235E] hover:bg-[#044494] rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B235E]"
               >
                 <Search className="w-4 h-4 text-[#F6A45D]" aria-hidden="true" />
                 <span>প্রজেক্ট খুঁজুন</span>

@@ -31,11 +31,11 @@ export const Navbar: React.FC<NavbarProps> = ({ brand, onBookSiteVisit, onOpenAd
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#D3E4FA]">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-4">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-[68px] lg:h-20 flex items-center justify-between gap-3 sm:gap-4">
         {/* Zone 1: Brand Logo & Wordmark */}
         <a
           href="#home"
-          className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B235E] rounded-md"
+          className="flex items-center gap-2.5 sm:gap-3 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B235E] rounded-md"
         >
           <div className="w-10 h-10 lg:w-11 lg:h-11 rounded-md overflow-hidden border border-[#D3E4FA] bg-[#FBF9F2] shrink-0">
             <img
@@ -45,7 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({ brand, onBookSiteVisit, onOpenAd
               className="w-full h-full object-contain"
             />
           </div>
-          <span className="text-lg lg:text-xl font-bold tracking-tight text-[#0B235E] whitespace-nowrap shrink-0">
+          <span className="text-[19px] sm:text-xl font-bold tracking-tight text-[#0B235E] whitespace-nowrap shrink-0">
             {brand.nameBn}
           </span>
         </a>
@@ -101,7 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({ brand, onBookSiteVisit, onOpenAd
       {mobileMenuOpen && (
         <div className="xl:hidden border-t border-[#D3E4FA] bg-white">
           <nav className="max-w-[1320px] mx-auto px-4 py-4 flex flex-col gap-1" aria-label="Mobile">
-            <p className="px-3 pb-2 text-xs font-medium text-[#C24E14] border-b border-slate-100">
+            <p className="px-3 pb-2.5 text-sm font-semibold text-[#C24E14] border-b border-slate-100">
               {brand.taglineBn} · {brand.nameEn}
             </p>
             {NAV_LINKS.map((link) => (
@@ -109,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({ brand, onBookSiteVisit, onOpenAd
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-3 text-base font-medium text-slate-800 hover:bg-slate-50 hover:text-[#0B235E] rounded-lg transition-colors"
+                className="px-3 py-3 text-[17px] font-semibold text-slate-800 hover:bg-slate-50 hover:text-[#0B235E] rounded-lg transition-colors"
               >
                 {link.label}
               </a>
@@ -120,12 +120,12 @@ export const Navbar: React.FC<NavbarProps> = ({ brand, onBookSiteVisit, onOpenAd
                 setMobileMenuOpen(false);
                 onOpenAdmin();
               }}
-              className="px-3 py-3 text-base font-medium text-[#0B235E] hover:bg-slate-50 rounded-lg transition-colors text-left inline-flex items-center gap-2 cursor-pointer"
+              className="px-3 py-3 text-[17px] font-semibold text-[#0B235E] hover:bg-slate-50 rounded-lg transition-colors text-left inline-flex items-center gap-2 cursor-pointer"
             >
               <Shield className="w-4 h-4 text-[#C24E14]" aria-hidden="true" />
               <span>লগইন</span>
             </button>
-            <div className="pt-3 mt-2 border-t border-slate-100 space-y-2">
+            <div className="pt-3 mt-2 border-t border-slate-100 space-y-2.5">
               <PWAInstallButton variant="drawer" onAfterClick={() => setMobileMenuOpen(false)} />
               <button
                 type="button"
@@ -133,9 +133,9 @@ export const Navbar: React.FC<NavbarProps> = ({ brand, onBookSiteVisit, onOpenAd
                   setMobileMenuOpen(false);
                   onBookSiteVisit();
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-[#0B235E] hover:bg-[#044494] rounded-lg transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 text-base font-semibold text-white bg-[#0B235E] hover:bg-[#044494] rounded-lg transition-colors cursor-pointer"
               >
-                <CalendarCheck className="w-4 h-4 text-[#F6A45D]" aria-hidden="true" />
+                <CalendarCheck className="w-5 h-5 text-[#F6A45D]" aria-hidden="true" />
                 <span>সাইট ভিজিট বুক করুন</span>
               </button>
             </div>

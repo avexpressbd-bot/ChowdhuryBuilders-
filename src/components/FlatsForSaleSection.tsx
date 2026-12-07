@@ -107,12 +107,12 @@ export const FlatsForSaleSection: React.FC<FlatsForSaleSectionProps> = ({ flats,
   };
 
   return (
-    <section id="flats-for-sale" className="bg-[#EFF6FF] border-b border-[#D3E4FA] py-16 lg:py-24">
+    <section id="flats-for-sale" className="bg-[#EFF6FF] border-b border-[#D3E4FA] py-12 sm:py-16 lg:py-24">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header & Filters */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
           <div>
-            <p className="text-sm font-semibold text-[#C24E14] mb-2">
+            <p className="text-sm sm:text-base font-semibold text-[#C24E14] mb-2">
               ফ্ল্যাট ফর সেল · Ready &amp; Ongoing Flats in Chandpur &amp; Matlab
             </p>
             <h2 className="text-2xl sm:text-3xl lg:text-[2.25rem] font-bold text-[#0B235E] leading-snug">
@@ -120,9 +120,9 @@ export const FlatsForSaleSection: React.FC<FlatsForSaleSectionProps> = ({ flats,
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
             <div
-              className="inline-flex items-center p-1 bg-white rounded-lg border border-[#D3E4FA]"
+              className="inline-flex items-center p-1 bg-white rounded-lg border border-[#D3E4FA] overflow-x-auto no-scrollbar"
               role="tablist"
               aria-label="ফ্ল্যাটের অবস্থা"
             >
@@ -139,10 +139,10 @@ export const FlatsForSaleSection: React.FC<FlatsForSaleSectionProps> = ({ flats,
                   onClick={() =>
                     setReadinessFilter(tab.val as 'All' | 'Ready' | 'Under Construction')
                   }
-                  className={`px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`px-3.5 py-2 text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     readinessFilter === tab.val
                       ? 'bg-[#0B235E] text-white'
-                      : 'text-slate-600 hover:text-[#0B235E]'
+                      : 'text-slate-700 hover:text-[#0B235E]'
                   }`}
                 >
                   {tab.label}
@@ -154,7 +154,7 @@ export const FlatsForSaleSection: React.FC<FlatsForSaleSectionProps> = ({ flats,
               aria-label="ফ্ল্যাট এলাকা"
               value={areaFilter}
               onChange={(e) => setAreaFilter(e.target.value)}
-              className="h-10 px-3 bg-white border border-slate-300 rounded-lg text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#0B235E]"
+              className="h-11 px-3 bg-white border border-slate-300 rounded-lg text-base sm:text-sm text-slate-800 focus:outline-none focus:border-[#0B235E]"
             >
               <option value="All">সব এলাকা</option>
               {areas.map((a) => (
@@ -168,7 +168,7 @@ export const FlatsForSaleSection: React.FC<FlatsForSaleSectionProps> = ({ flats,
               aria-label="বেডরুম সংখ্যা"
               value={bedroomFilter}
               onChange={(e) => setBedroomFilter(e.target.value)}
-              className="h-10 px-3 bg-white border border-slate-300 rounded-lg text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#0B235E]"
+              className="h-11 px-3 bg-white border border-slate-300 rounded-lg text-base sm:text-sm text-slate-800 focus:outline-none focus:border-[#0B235E]"
             >
               <option value="All">সব বেডরুম</option>
               <option value="2">২ বেডরুম</option>
@@ -184,9 +184,9 @@ export const FlatsForSaleSection: React.FC<FlatsForSaleSectionProps> = ({ flats,
                   setAreaFilter('All');
                   setBedroomFilter('All');
                 }}
-                className="inline-flex items-center gap-1 h-10 px-3 text-xs font-medium text-slate-700 bg-white border border-[#D3E4FA] rounded-lg hover:bg-slate-100 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 h-11 px-3.5 text-sm font-medium text-slate-700 bg-white border border-[#D3E4FA] rounded-lg hover:bg-slate-100 cursor-pointer"
               >
-                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <RotateCcw className="w-4 h-4" aria-hidden="true" />
                 <span>রিসেট</span>
               </button>
             )}
@@ -235,10 +235,10 @@ export const FlatsForSaleSection: React.FC<FlatsForSaleSectionProps> = ({ flats,
                     ) : (
                       <ArchitecturalElevation variant={flat.visualVariant} className="h-full" />
                     )}
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-4 py-3 text-white">
-                      <p className="text-xs font-medium text-[#F6A45D]">{flat.floorLabel}</p>
-                      <p className="text-lg font-bold font-mono-tabular">{flat.priceText}</p>
-                      <p className="text-[11px] text-slate-200 font-mono-tabular">
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-4 py-3 text-white">
+                      <p className="text-xs sm:text-sm font-medium text-[#F6A45D]">{flat.floorLabel}</p>
+                      <p className="text-xl font-bold font-mono-tabular">{flat.priceText}</p>
+                      <p className="text-xs sm:text-sm text-slate-200 font-mono-tabular">
                         {flat.pricePerSqFtText}
                       </p>
                     </div>
@@ -247,7 +247,7 @@ export const FlatsForSaleSection: React.FC<FlatsForSaleSectionProps> = ({ flats,
                   {/* Listing Details */}
                   <div className="sm:w-3/5 p-5 sm:p-6 flex flex-col justify-between">
                     <div>
-                      <div className="flex flex-wrap items-center gap-2 text-xs font-semibold mb-1.5">
+                      <div className="flex flex-wrap items-center gap-2 text-sm font-semibold mb-1.5">
                         <span
                           className={
                             flat.readiness === 'Ready' ? 'text-emerald-800' : 'text-[#C24E14]'
@@ -273,39 +273,39 @@ export const FlatsForSaleSection: React.FC<FlatsForSaleSectionProps> = ({ flats,
                         </span>
                       </div>
 
-                      <h3 className="text-lg font-bold text-[#0B235E] leading-snug mb-1">
+                      <h3 className="text-lg sm:text-xl font-bold text-[#0B235E] leading-snug mb-1.5">
                         {flat.titleBn}
                       </h3>
-                      <p className="text-xs text-slate-600 inline-flex items-center gap-1 mb-3">
-                        <MapPin className="w-3.5 h-3.5 text-[#C24E14]" aria-hidden="true" />
+                      <p className="text-sm text-slate-600 inline-flex items-center gap-1 mb-3">
+                        <MapPin className="w-4 h-4 text-[#C24E14] shrink-0" aria-hidden="true" />
                         <span>
                           {flat.projectNameBn} · {flat.areaKey}
                         </span>
                       </p>
 
                       {flat.offerText && (
-                        <div className="mb-3 px-3 py-1.5 bg-[#FFF4EC] border border-[#F6A45D] rounded-md text-xs font-semibold text-[#0B235E] inline-flex items-center gap-1.5">
-                          <Tag className="w-3.5 h-3.5 text-[#C24E14]" aria-hidden="true" />
+                        <div className="mb-3 px-3 py-2 bg-[#FFF4EC] border border-[#F6A45D] rounded-md text-xs sm:text-sm font-semibold text-[#0B235E] flex items-center gap-1.5">
+                          <Tag className="w-4 h-4 text-[#C24E14] shrink-0" aria-hidden="true" />
                           <span>{flat.offerText}</span>
                         </div>
                       )}
 
-                      <dl className="grid grid-cols-3 gap-2 py-3 border-y border-slate-100 text-xs mb-4">
+                      <dl className="grid grid-cols-2 sm:grid-cols-3 gap-3 py-3 border-y border-slate-100 text-sm mb-4">
                         <div>
-                          <dt className="text-slate-500">আয়তন</dt>
+                          <dt className="text-slate-500 text-xs sm:text-sm">আয়তন</dt>
                           <dd className="font-bold text-slate-900 font-mono-tabular">
                             {flat.sizeSqFt.toLocaleString()} ব.ফু.
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-slate-500">বেড / বাথ</dt>
+                          <dt className="text-slate-500 text-xs sm:text-sm">বেড / বাথ</dt>
                           <dd className="font-bold text-slate-900">
                             {flat.bedrooms} বেড · {flat.bathrooms} বাথ
                           </dd>
                         </div>
-                        <div>
-                          <dt className="text-slate-500">ফেসিং</dt>
-                          <dd className="font-bold text-slate-900 truncate">{flat.facing}</dd>
+                        <div className="col-span-2 sm:col-span-1">
+                          <dt className="text-slate-500 text-xs sm:text-sm">ফেসিং</dt>
+                          <dd className="font-bold text-slate-900">{flat.facing}</dd>
                         </div>
                       </dl>
                     </div>
@@ -314,7 +314,7 @@ export const FlatsForSaleSection: React.FC<FlatsForSaleSectionProps> = ({ flats,
                       type="button"
                       disabled={isSold}
                       onClick={() => setSelectedFlat(flat)}
-                      className={`w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg transition-colors cursor-pointer ${
+                      className={`w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-base font-semibold rounded-lg transition-colors cursor-pointer ${
                         isSold
                           ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
                           : 'bg-[#0B235E] text-white hover:bg-[#044494]'
@@ -490,7 +490,7 @@ export const FlatsForSaleSection: React.FC<FlatsForSaleSectionProps> = ({ flats,
                   ) : (
                     <form onSubmit={handleBookFlat} className="space-y-3.5">
                       <div>
-                        <label htmlFor="flat-name" className="block text-xs font-semibold text-slate-700 mb-1">
+                        <label htmlFor="flat-name" className="block text-sm font-semibold text-slate-700 mb-1">
                           আপনার নাম *
                         </label>
                         <input
@@ -500,11 +500,11 @@ export const FlatsForSaleSection: React.FC<FlatsForSaleSectionProps> = ({ flats,
                           value={buyerName}
                           onChange={(e) => setBuyerName(e.target.value)}
                           placeholder="পূর্ণ নাম লিখুন"
-                          className="w-full h-10 px-3 bg-white border border-slate-300 rounded-lg text-sm"
+                          className="w-full h-11 px-3 bg-white border border-slate-300 rounded-lg text-base"
                         />
                       </div>
                       <div>
-                        <label htmlFor="flat-phone" className="block text-xs font-semibold text-slate-700 mb-1">
+                        <label htmlFor="flat-phone" className="block text-sm font-semibold text-slate-700 mb-1">
                           মোবাইল নম্বর *
                         </label>
                         <input
@@ -514,11 +514,11 @@ export const FlatsForSaleSection: React.FC<FlatsForSaleSectionProps> = ({ flats,
                           value={buyerPhone}
                           onChange={(e) => setBuyerPhone(e.target.value)}
                           placeholder="017XXXXXXXX"
-                          className="w-full h-10 px-3 bg-white border border-slate-300 rounded-lg text-sm font-mono-tabular"
+                          className="w-full h-11 px-3 bg-white border border-slate-300 rounded-lg text-base font-mono-tabular"
                         />
                       </div>
                       <div>
-                        <label htmlFor="flat-note" className="block text-xs font-semibold text-slate-700 mb-1">
+                        <label htmlFor="flat-note" className="block text-sm font-semibold text-slate-700 mb-1">
                           জিজ্ঞাসা বা নোট (ঐচ্ছিক)
                         </label>
                         <textarea
@@ -527,12 +527,12 @@ export const FlatsForSaleSection: React.FC<FlatsForSaleSectionProps> = ({ flats,
                           value={buyerNote}
                           onChange={(e) => setBuyerNote(e.target.value)}
                           placeholder="কিস্তি, ব্যাংক লোন বা ভিজিটের সময় সম্পর্কে লিখুন..."
-                          className="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm"
+                          className="w-full p-3 bg-white border border-slate-300 rounded-lg text-base"
                         />
                       </div>
 
                       {formError && (
-                        <p className="text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                        <p className="text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
                           {formError}
                         </p>
                       )}
@@ -540,7 +540,7 @@ export const FlatsForSaleSection: React.FC<FlatsForSaleSectionProps> = ({ flats,
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-[#0B235E] hover:bg-[#044494] disabled:opacity-60 rounded-lg cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 text-base font-semibold text-white bg-[#0B235E] hover:bg-[#044494] disabled:opacity-60 rounded-lg cursor-pointer"
                       >
                         <Send className="w-4 h-4 text-[#F6A45D]" aria-hidden="true" />
                         <span>{submitting ? 'পাঠানো হচ্ছে...' : 'ফ্ল্যাট বুকিং অনুরোধ পাঠান'}</span>

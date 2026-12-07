@@ -51,11 +51,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   };
 
   return (
-    <section id="projects" className="bg-white border-b border-[#D3E4FA] py-16 lg:py-24">
+    <section id="projects" className="bg-white border-b border-[#D3E4FA] py-12 sm:py-16 lg:py-24">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
           <div>
-            <p className="text-sm font-semibold text-[#C24E14] mb-2">
+            <p className="text-sm sm:text-base font-semibold text-[#C24E14] mb-2">
               প্রজেক্টসমূহ · Our Portfolio (চাঁদপুর ও মতলব)
             </p>
             <h2 className="text-2xl sm:text-3xl lg:text-[2.25rem] font-bold text-[#0B235E] leading-snug">
@@ -65,7 +65,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
           <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
             <div
-              className="inline-flex items-center p-1 bg-slate-100 rounded-lg border border-[#D3E4FA] overflow-x-auto"
+              className="inline-flex items-center p-1 bg-slate-100 rounded-lg border border-[#D3E4FA] overflow-x-auto no-scrollbar"
               role="tablist"
               aria-label="প্রজেক্টের অবস্থা অনুযায়ী ফিল্টার"
             >
@@ -78,10 +78,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                     role="tab"
                     aria-selected={active}
                     onClick={() => onChangeFilters({ ...filters, status: tab.value })}
-                    className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`px-3.5 py-2.5 text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       active
                         ? 'bg-[#0B235E] text-white'
-                        : 'text-slate-600 hover:text-[#0B235E]'
+                        : 'text-slate-700 hover:text-[#0B235E]'
                     }`}
                   >
                     {tab.label}
@@ -93,13 +93,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             <button
               type="button"
               onClick={() => setOnlyOffers((prev) => !prev)}
-              className={`inline-flex items-center justify-center gap-1.5 h-10 px-3.5 text-xs sm:text-sm font-semibold rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 h-11 px-4 text-sm font-semibold rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
                 onlyOffers
                   ? 'bg-[#C24E14] text-white border-[#C24E14]'
                   : 'bg-white text-slate-700 border-slate-300 hover:border-[#C24E14]'
               }`}
             >
-              <Tag className="w-3.5 h-3.5" aria-hidden="true" />
+              <Tag className="w-4 h-4" aria-hidden="true" />
               <span>বিশেষ অফার</span>
             </button>
 
@@ -109,7 +109,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               onChange={(e) =>
                 onChangeFilters({ ...filters, type: e.target.value as 'All' | ProjectType })
               }
-              className="h-10 px-3 bg-white border border-slate-300 rounded-lg text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#0B235E]"
+              className="h-11 px-3 bg-white border border-slate-300 rounded-lg text-base sm:text-sm text-slate-800 focus:outline-none focus:border-[#0B235E]"
             >
               <option value="All">সব ধরন</option>
               <option value="Residential Apartment">আবাসিক অ্যাপার্টমেন্ট</option>
@@ -121,7 +121,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               aria-label="এলাকা ফিল্টার"
               value={filters.area}
               onChange={(e) => onChangeFilters({ ...filters, area: e.target.value })}
-              className="h-10 px-3 bg-white border border-slate-300 rounded-lg text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#0B235E]"
+              className="h-11 px-3 bg-white border border-slate-300 rounded-lg text-base sm:text-sm text-slate-800 focus:outline-none focus:border-[#0B235E]"
             >
               <option value="All">সব এলাকা</option>
               {areas.map((area) => (
@@ -135,9 +135,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center justify-center gap-1.5 h-10 px-3 text-xs sm:text-sm font-medium text-slate-700 hover:text-[#0B235E] bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 h-11 px-3.5 text-sm font-medium text-slate-700 hover:text-[#0B235E] bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
               >
-                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <RotateCcw className="w-4 h-4" aria-hidden="true" />
                 <span>রিসেট</span>
               </button>
             )}
@@ -190,13 +190,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                     />
                   )}
                   {safeVideo && (
-                    <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#081C4A]/85 text-white text-[11px] font-semibold">
-                      <Play className="w-3 h-3 text-[#F6A45D] fill-[#F6A45D]" aria-hidden="true" />
+                    <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#081C4A]/85 text-white text-xs font-semibold">
+                      <Play className="w-3.5 h-3.5 text-[#F6A45D] fill-[#F6A45D]" aria-hidden="true" />
                       <span>ভিডিও</span>
                     </span>
                   )}
-                  <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/55 to-transparent pointer-events-none" />
-                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-white font-medium">
+                  <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
+                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs sm:text-sm text-white font-medium">
                     <span className="inline-flex items-center gap-1">
                       <MapPin className="w-3.5 h-3.5 text-[#F6A45D]" aria-hidden="true" />
                       {project.areaKey}
@@ -205,8 +205,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   </div>
                 </button>
 
-                <div className="p-6 flex flex-col flex-1">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-600 mb-2">
+                <div className="p-5 sm:p-6 flex flex-col flex-1">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-slate-600 mb-2">
                     <span className="inline-flex items-center gap-1 text-slate-900">
                       {renderStatusIcon(project.status)}
                       {project.statusBn}
@@ -218,46 +218,46 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   <h3 className="text-xl font-bold text-[#0B235E] mb-1">
                     {project.nameBn}
                   </h3>
-                  <p className="text-xs text-slate-500 mb-4">{project.locationBn}</p>
+                  <p className="text-sm text-slate-600 mb-4">{project.locationBn}</p>
 
                   {/* Active Project Offer Strip */}
                   {project.offer?.active && (
                     <div className="mb-4 px-3.5 py-2.5 bg-[#FFF4EC] border border-[#F6A45D] rounded-lg">
-                      <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#0B235E]">
+                      <div className="flex items-center justify-between gap-2 text-sm font-bold text-[#0B235E]">
                         <span className="inline-flex items-center gap-1.5 text-[#C24E14]">
-                          <Tag className="w-3.5 h-3.5" aria-hidden="true" />
+                          <Tag className="w-4 h-4" aria-hidden="true" />
                           {project.offer.titleBn || 'বিশেষ অফার'}
                         </span>
                         <span className="text-[#0B235E]">{project.offer.discountText}</span>
                       </div>
                       {project.offer.validUntil && (
-                        <p className="text-[11px] text-slate-600 mt-0.5">
+                        <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
                           মেয়াদ: {project.offer.validUntil}
                         </p>
                       )}
                     </div>
                   )}
 
-                  <dl className="grid grid-cols-2 gap-x-4 gap-y-3 py-4 border-y border-slate-100 text-xs sm:text-sm mb-5">
+                  <dl className="grid grid-cols-2 gap-x-4 gap-y-3 py-4 border-y border-slate-100 text-sm mb-5">
                     <div>
-                      <dt className="text-slate-500 text-xs">জমির পরিমাণ</dt>
-                      <dd className="font-semibold text-slate-900 mt-0.5">{project.landArea}</dd>
+                      <dt className="text-slate-500 text-xs sm:text-sm">জমির পরিমাণ</dt>
+                      <dd className="font-semibold text-slate-900 text-sm sm:text-base mt-0.5">{project.landArea}</dd>
                     </div>
                     <div>
-                      <dt className="text-slate-500 text-xs">ভবনের উচ্চতা</dt>
-                      <dd className="font-semibold text-slate-900 mt-0.5 tabular-nums">
+                      <dt className="text-slate-500 text-xs sm:text-sm">ভবনের উচ্চতা</dt>
+                      <dd className="font-semibold text-slate-900 text-sm sm:text-base mt-0.5 tabular-nums">
                         {project.buildingHeight}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-slate-500 text-xs">ফ্ল্যাটের আয়তন</dt>
-                      <dd className="font-semibold text-slate-900 mt-0.5 tabular-nums">
+                      <dt className="text-slate-500 text-xs sm:text-sm">ফ্ল্যাটের আয়তন</dt>
+                      <dd className="font-semibold text-slate-900 text-sm sm:text-base mt-0.5 tabular-nums">
                         {project.apartmentSizes}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-slate-500 text-xs">হস্তান্তর সময়</dt>
-                      <dd className="font-semibold text-slate-900 mt-0.5">
+                      <dt className="text-slate-500 text-xs sm:text-sm">হস্তান্তর সময়</dt>
+                      <dd className="font-semibold text-slate-900 text-sm sm:text-base mt-0.5">
                         {project.handoverTimeline}
                       </dd>
                     </div>
@@ -267,7 +267,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectProject(project)}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#0B235E] bg-slate-50 hover:bg-[#0B235E] hover:text-white border border-[#D3E4FA] hover:border-[#0B235E] rounded-lg transition-colors duration-150 cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-base font-semibold text-[#0B235E] bg-slate-50 hover:bg-[#0B235E] hover:text-white border border-[#D3E4FA] hover:border-[#0B235E] rounded-lg transition-colors duration-150 cursor-pointer"
                     >
                       <span>বিস্তারিত ও ফ্লোর প্ল্যান দেখুন</span>
                       <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

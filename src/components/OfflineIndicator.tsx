@@ -11,9 +11,9 @@ export const OfflineIndicator: React.FC = () => {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-4 left-4 z-50 flex items-center gap-2 rounded-lg bg-[#C24E14] px-3.5 py-2 text-xs font-semibold text-white shadow-lg border border-white/20"
+      className="fixed bottom-20 md:bottom-4 left-4 z-50 flex items-center gap-2 rounded-lg bg-[#C24E14] px-3.5 py-2.5 text-sm font-semibold text-white shadow-lg border border-white/20"
     >
-      <WifiOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      <WifiOff className="w-4 h-4 shrink-0" aria-hidden="true" />
       <span>অফলাইন মোড — সংরক্ষিত তথ্য দেখানো হচ্ছে</span>
     </div>
   );

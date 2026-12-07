@@ -35,7 +35,7 @@ export const TopNewsBar: React.FC<TopNewsBarProps> = ({ enabled, newsItems }) =>
           <button
             type="button"
             onClick={() => setAllNewsOpen(true)}
-            className="inline-flex items-center gap-2.5 text-base sm:text-lg font-semibold text-white hover:text-[#FDE68A] transition-colors whitespace-nowrap px-4 cursor-pointer"
+            className="inline-flex items-center gap-2.5 text-[17px] sm:text-lg font-semibold text-white hover:text-[#FDE68A] transition-colors whitespace-nowrap px-4 cursor-pointer"
             title="বিস্তারিত পড়তে ক্লিক করুন"
           >
             {item.urgent && (

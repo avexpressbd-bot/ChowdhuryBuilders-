@@ -22,6 +22,7 @@ import { SiteVisitModal } from './components/SiteVisitModal';
 import { Footer } from './components/Footer';
 import { AdminPanel } from './components/AdminPanel';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { MobileBottomBar } from './components/MobileBottomBar';
 
 export default function App() {
   const [siteContent, setSiteContent] = useState<SiteContent>(DEFAULT_SITE_CONTENT);
@@ -219,6 +220,11 @@ export default function App() {
       />
 
       <OfflineIndicator />
+
+      <MobileBottomBar
+        contact={siteContent.contact}
+        onBookSiteVisit={() => setSiteVisitOpen(true)}
+      />
     </div>
   );
 }

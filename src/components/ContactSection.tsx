@@ -112,10 +112,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   )}`;
 
   return (
-    <section id="contact" className="bg-[#EFF6FF] border-b border-[#D3E4FA] py-16 lg:py-24">
+    <section id="contact" className="bg-[#EFF6FF] border-b border-[#D3E4FA] py-12 sm:py-16 lg:py-24">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-12">
-          <p className="text-sm font-semibold text-[#C24E14] mb-2">
+        <div className="max-w-2xl mb-8 sm:mb-12">
+          <p className="text-sm sm:text-base font-semibold text-[#C24E14] mb-2">
             যোগাযোগ · মতলব ও চাঁদপুর অফিস
           </p>
           <h2 className="text-2xl sm:text-3xl lg:text-[2.25rem] font-bold text-[#0B235E] leading-snug mb-3">
@@ -126,37 +126,37 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white border border-[#D3E4FA] rounded-xl p-6 space-y-5">
+            <div className="bg-white border border-[#D3E4FA] rounded-xl p-5 sm:p-6 space-y-5">
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-[#C24E14] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <h3 className="text-sm font-bold text-[#0B235E]">{contact.headOfficeTitle}</h3>
-                  <p className="text-sm text-slate-600 mt-0.5">{contact.headOfficeAddress}</p>
+                  <h3 className="text-base sm:text-sm font-bold text-[#0B235E]">{contact.headOfficeTitle}</h3>
+                  <p className="text-base sm:text-sm text-slate-600 mt-0.5">{contact.headOfficeAddress}</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3 pt-4 border-t border-slate-100">
                 <Building2 className="w-5 h-5 text-[#C24E14] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <h3 className="text-sm font-bold text-[#0B235E]">{contact.branchOfficeTitle}</h3>
-                  <p className="text-sm text-slate-600 mt-0.5">{contact.branchOfficeAddress}</p>
+                  <h3 className="text-base sm:text-sm font-bold text-[#0B235E]">{contact.branchOfficeTitle}</h3>
+                  <p className="text-base sm:text-sm text-slate-600 mt-0.5">{contact.branchOfficeAddress}</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3 pt-4 border-t border-slate-100">
                 <Phone className="w-5 h-5 text-[#C24E14] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <h3 className="text-sm font-bold text-[#0B235E]">হটলাইন ও বিক্রয় বিভাগ</h3>
+                  <h3 className="text-base sm:text-sm font-bold text-[#0B235E]">হটলাইন ও বিক্রয় বিভাগ</h3>
                   <a
                     href={`tel:${contact.hotline.replace(/[\s-]/g, '')}`}
-                    className="text-sm font-semibold text-slate-800 hover:text-[#0B235E] font-mono-tabular block mt-0.5"
+                    className="text-base sm:text-sm font-semibold text-slate-800 hover:text-[#0B235E] font-mono-tabular block mt-0.5"
                   >
                     {contact.hotline}
                   </a>
                   {contact.secondaryPhone && (
                     <a
                       href={`tel:${contact.secondaryPhone.replace(/[\s-]/g, '')}`}
-                      className="text-xs text-slate-500 font-mono-tabular block"
+                      className="text-sm sm:text-xs text-slate-500 font-mono-tabular block mt-0.5"
                     >
                       {contact.secondaryPhone} (অফিস)
                     </a>
@@ -167,10 +167,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               <div className="flex items-start gap-3 pt-4 border-t border-slate-100">
                 <Mail className="w-5 h-5 text-[#C24E14] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <h3 className="text-sm font-bold text-[#0B235E]">ইমেইল</h3>
+                  <h3 className="text-base sm:text-sm font-bold text-[#0B235E]">ইমেইল</h3>
                   <a
                     href={`mailto:${contact.email}`}
-                    className="text-sm text-slate-700 hover:text-[#0B235E] block mt-0.5"
+                    className="text-base sm:text-sm text-slate-700 hover:text-[#0B235E] block mt-0.5 break-all"
                   >
                     {contact.email}
                   </a>
@@ -180,9 +180,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               <div className="flex items-start gap-3 pt-4 border-t border-slate-100">
                 <Clock className="w-5 h-5 text-[#C24E14] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <h3 className="text-sm font-bold text-[#0B235E]">অফিস সময়সূচি</h3>
-                  <p className="text-sm text-slate-600 mt-0.5">{contact.workingHours}</p>
-                  <p className="text-xs text-slate-500">{contact.workingHoursNote}</p>
+                  <h3 className="text-base sm:text-sm font-bold text-[#0B235E]">অফিস সময়সূচি</h3>
+                  <p className="text-base sm:text-sm text-slate-600 mt-0.5">{contact.workingHours}</p>
+                  <p className="text-sm sm:text-xs text-slate-500 mt-0.5">{contact.workingHoursNote}</p>
                 </div>
               </div>
 
@@ -267,10 +267,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         />
                         <text
                           x={pin.x}
-                          y={pin.y + (selected ? 27 : 22)}
+                          y={pin.y + (selected ? 28 : 23)}
                           textAnchor="middle"
                           fill="#0B235E"
-                          fontSize={selected ? '10.5' : '9.5'}
+                          fontSize={selected ? '12' : '11'}
                           fontWeight={selected ? '700' : '600'}
                         >
                           {pin.label}
@@ -284,14 +284,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               {activePin && (
                 <div className="p-4 flex items-center justify-between gap-3 border-t border-[#D3E4FA] bg-[#EFF6FF]">
                   <div>
-                    <p className="text-xs font-bold text-[#0B235E]">{activePin.label}</p>
-                    <p className="text-xs text-slate-600">{activePin.address}</p>
-                    <p className="text-[11px] text-slate-500 mt-0.5">{activePin.landmark}</p>
+                    <p className="text-sm sm:text-xs font-bold text-[#0B235E]">{activePin.label}</p>
+                    <p className="text-sm sm:text-xs text-slate-600">{activePin.address}</p>
+                    <p className="text-xs text-slate-500 mt-0.5">{activePin.landmark}</p>
                   </div>
                   <button
                     type="button"
                     onClick={handleCopyAddress}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#0B235E] bg-white border border-slate-300 rounded-lg hover:bg-slate-50 shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-sm sm:text-xs font-semibold text-[#0B235E] bg-white border border-slate-300 rounded-lg hover:bg-slate-50 shrink-0 cursor-pointer"
                   >
                     {copiedAddress ? (
                       <>
@@ -310,11 +310,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-white border border-[#D3E4FA] rounded-xl p-6 sm:p-8">
+          <div className="lg:col-span-7 bg-white border border-[#D3E4FA] rounded-xl p-5 sm:p-8">
             <h3 className="text-xl font-bold text-[#0B235E] mb-1">
               সরাসরি বার্তা বা ইনকোয়ারি পাঠান
             </h3>
-            <p className="text-sm text-slate-600 mb-6">
+            <p className="text-base sm:text-sm text-slate-600 mb-6">
               ফ্ল্যাটের প্রাপ্যতা, অফার, মূল্য তালিকা কিংবা নির্মাণ পরামর্শের জন্য নিচের ফর্মটি পূরণ করুন।
             </p>
 
@@ -324,7 +324,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 <h4 className="text-xl font-bold text-[#0B235E]">
                   ধন্যবাদ, আপনার বার্তাটি পৌঁছেছে!
                 </h4>
-                <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                <p className="text-base sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
                   জনাব/বেগম <strong>{name}</strong>, আপনার নির্বাচিত বিষয় (<strong>{topic}</strong>) সম্পর্কে আমাদের মতলব ও চাঁদপুর অফিস টিম শীঘ্রই{' '}
                   <span className="font-mono-tabular">{phone}</span> নম্বরে যোগাযোগ করবে।
                 </p>
@@ -337,7 +337,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     setEmail('');
                     setMessage('');
                   }}
-                  className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-[#0B235E] bg-white border border-slate-300 rounded-lg hover:bg-slate-50 cursor-pointer"
+                  className="inline-flex items-center justify-center px-5 py-3 text-base sm:text-sm font-semibold text-[#0B235E] bg-white border border-slate-300 rounded-lg hover:bg-slate-50 cursor-pointer"
                 >
                   নতুন বার্তা পাঠান
                 </button>
@@ -346,7 +346,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    <label htmlFor="contact-name" className="block text-sm sm:text-xs font-semibold text-slate-700 mb-1.5">
                       আপনার নাম *
                     </label>
                     <input
@@ -356,12 +356,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="আপনার পূর্ণ নাম লিখুন"
-                      className="w-full h-11 px-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B235E]"
+                      className="w-full h-12 sm:h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-base sm:text-sm text-slate-900 focus:outline-none focus:border-[#0B235E]"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="contact-phone" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    <label htmlFor="contact-phone" className="block text-sm sm:text-xs font-semibold text-slate-700 mb-1.5">
                       মোবাইল নম্বর *
                     </label>
                     <input
@@ -371,14 +371,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="017XXXXXXXX"
-                      className="w-full h-11 px-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 font-mono-tabular focus:outline-none focus:border-[#0B235E]"
+                      className="w-full h-12 sm:h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-base sm:text-sm text-slate-900 font-mono-tabular focus:outline-none focus:border-[#0B235E]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    <label htmlFor="contact-email" className="block text-sm sm:text-xs font-semibold text-slate-700 mb-1.5">
                       ইমেইল ঠিকানা (ঐচ্ছিক)
                     </label>
                     <input
@@ -387,19 +387,19 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@example.com"
-                      className="w-full h-11 px-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B235E]"
+                      className="w-full h-12 sm:h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-base sm:text-sm text-slate-900 focus:outline-none focus:border-[#0B235E]"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="contact-topic" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    <label htmlFor="contact-topic" className="block text-sm sm:text-xs font-semibold text-slate-700 mb-1.5">
                       আগ্রহী প্রজেক্ট বা সেবা *
                     </label>
                     <select
                       id="contact-topic"
                       value={topic}
                       onChange={(e) => setTopic(e.target.value)}
-                      className="w-full h-11 px-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B235E]"
+                      className="w-full h-12 sm:h-11 px-3.5 bg-white border border-slate-300 rounded-lg text-base sm:text-sm text-slate-900 focus:outline-none focus:border-[#0B235E]"
                     >
                       <optgroup label="প্রজেক্টসমূহ">
                         {projects.map((p) => (
@@ -423,7 +423,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </div>
 
                 <div>
-                  <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  <label htmlFor="contact-message" className="block text-sm sm:text-xs font-semibold text-slate-700 mb-1.5">
                     আপনার বার্তা *
                   </label>
                   <textarea
@@ -433,12 +433,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="আপনার পছন্দের ফ্ল্যাট সাইজ, বাজেট বা নির্মাণ সংক্রান্ত প্রয়োজন লিখুন..."
-                    className="w-full p-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#0B235E]"
+                    className="w-full p-3.5 bg-white border border-slate-300 rounded-lg text-base sm:text-sm text-slate-900 focus:outline-none focus:border-[#0B235E]"
                   />
                 </div>
 
                 {errorMsg && (
-                  <p className="text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                  <p className="text-sm sm:text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
                     {errorMsg}
                   </p>
                 )}
@@ -446,7 +446,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold text-white bg-[#0B235E] hover:bg-[#044494] disabled:opacity-60 rounded-lg transition-colors cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base sm:text-sm font-semibold text-white bg-[#0B235E] hover:bg-[#044494] disabled:opacity-60 rounded-lg transition-colors cursor-pointer"
                 >
                   <Send className="w-4 h-4 text-[#F6A45D]" aria-hidden="true" />
                   <span>{submitting ? 'পাঠানো হচ্ছে...' : 'বার্তা পাঠান'}</span>

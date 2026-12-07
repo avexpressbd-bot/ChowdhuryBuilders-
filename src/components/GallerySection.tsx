@@ -23,11 +23,11 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ gallery, testimo
   const visibleItems = gallery.filter((item) => item.category === activeTab);
 
   return (
-    <section id="gallery" className="bg-white border-b border-[#D3E4FA] py-16 lg:py-24">
+    <section id="gallery" className="bg-white border-b border-[#D3E4FA] py-12 sm:py-16 lg:py-24">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
           <div>
-            <p className="text-sm font-semibold text-[#C24E14] mb-2">
+            <p className="text-sm sm:text-base font-semibold text-[#C24E14] mb-2">
               গ্যালারি ও অগ্রগতি · Visual Progress &amp; Stories
             </p>
             <h2 className="text-2xl sm:text-3xl lg:text-[2.25rem] font-bold text-[#0B235E] leading-snug">
@@ -36,7 +36,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ gallery, testimo
           </div>
 
           <div
-            className="inline-flex items-center p-1 bg-slate-100 rounded-lg border border-[#D3E4FA] overflow-x-auto"
+            className="inline-flex items-center p-1 bg-slate-100 rounded-lg border border-[#D3E4FA] overflow-x-auto no-scrollbar max-w-full"
             role="tablist"
             aria-label="গ্যালারি ক্যাটাগরি"
           >
@@ -49,7 +49,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ gallery, testimo
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3.5 py-2.5 sm:py-2 text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? 'bg-[#0B235E] text-white'
                       : 'text-slate-600 hover:text-[#0B235E]'
@@ -71,18 +71,18 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ gallery, testimo
               >
                 <div>
                   <Quote className="w-6 h-6 text-[#C24E14] mb-4" aria-hidden="true" />
-                  <p className="text-xs font-medium text-slate-500 mb-3 leading-relaxed">
+                  <p className="text-sm sm:text-xs font-medium text-slate-500 mb-3 leading-relaxed">
                     {item.beforeContext}
                   </p>
-                  <p className="text-sm sm:text-base text-slate-800 leading-relaxed mb-6">
+                  <p className="text-base text-slate-800 leading-relaxed mb-6">
                     &ldquo;{item.outcomeQuote}&rdquo;
                   </p>
                 </div>
 
                 <div className="pt-4 border-t border-[#D3E4FA]">
-                  <h3 className="text-sm font-bold text-[#0B235E]">{item.name}</h3>
-                  <p className="text-xs text-slate-600 mt-0.5">{item.roleBn}</p>
-                  <p className="text-xs text-[#C24E14] font-medium mt-1">
+                  <h3 className="text-base sm:text-sm font-bold text-[#0B235E]">{item.name}</h3>
+                  <p className="text-sm sm:text-xs text-slate-600 mt-0.5">{item.roleBn}</p>
+                  <p className="text-sm sm:text-xs text-[#C24E14] font-medium mt-1">
                     {item.projectBn} · হস্তান্তর {item.handoverYear}
                   </p>
                 </div>
@@ -132,13 +132,13 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ gallery, testimo
                 </button>
 
                 <div className="p-5 flex-1 flex flex-col">
-                  <div className="flex items-center gap-2 text-xs text-slate-500 mb-1.5">
+                  <div className="flex items-center gap-2 text-sm sm:text-xs text-slate-500 mb-1.5">
                     <span className="font-medium text-[#C24E14]">{item.projectBn}</span>
                     <span aria-hidden="true">·</span>
                     <span>{item.dateBn}</span>
                   </div>
-                  <h3 className="text-base font-bold text-[#0B235E] mb-2">{item.titleBn}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed mt-auto">{item.caption}</p>
+                  <h3 className="text-lg sm:text-base font-bold text-[#0B235E] mb-2">{item.titleBn}</h3>
+                  <p className="text-base sm:text-sm text-slate-600 leading-relaxed mt-auto">{item.caption}</p>
                 </div>
               </article>
               );
